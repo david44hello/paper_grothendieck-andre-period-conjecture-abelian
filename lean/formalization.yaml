@@ -1,0 +1,193 @@
+version: v0.4
+project:
+  name: Polarized Hodge tensor projectors, local-ring ideal generation, level-4 2-adic connectedness, and symplectic 2-jet faithfulness
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the four unconditional AbelianPeriodCore pillar modules
+    (HodgeTensorProjectors, GaloisDescentAndNakayama, PadicLevel4, and
+    SymplecticJetsAndTransfer). Lean proves four coupled unconditional pillars
+    from The Grothendieck-Andre Generalized Period Conjecture Holds for Abelian
+    Varieties in All Dimensions: (1) starting from an actual polarized Q-Hodge
+    structure (Q^n, psi, C) (psi^T = -psi, IsUnit psi.det, C^2 = -1,
+    C^T psi C = psi, v^T C^T psi v > 0), constructs W_j = Sym^j(End(V)^v) of
+    exact dimension C(n^2 + j - 1, j), proves Hermitian positivity
+    H_j(u, u) > 0 for all nonzero complex tensors u via Kronecker Cholesky
+    factorization, proves rational Q_j-nondegeneracy and unique rational
+    descent e : W_j ->_Q W_j for every C_j-invariant subspace I <= W_j, and
+    constructs the real extension e_R commuting with C_j and H_j-self-adjoint
+    with squared Hodge Frobenius norm sum_{r,s} H_j(b_r, e_R(b_s))^2 =
+    dim_Q I <= C(n^2 + j - 1, j) (Theorem 3.3(1)-(2)); (2) proves Galois
+    descent of Aut(K/F)-stable subspaces, constructs the degree-<= r
+    cocharacter map Phi_0(t_1, ..., t_r) = prod_k ((1 - P_k) + t_k P_k),
+    cuts out every diagonalizable torus inside GL_n(C) by polynomials of degree
+    <= max 1 D, and proves both Noetherian local-ring Nakayama ideal-generation
+    and surjective local-homomorphism theorems (Theorem 3.1, Proposition 3.2);
+    (3) proves unconditional Minkowski-Serre 2-adic matrix torsion-freeness
+    (1 + 4 M)^d = 1 => M = 0 over Z_[2], congruence inversion and integral
+    eigenvalue shift (lambda - 1)/4 over Z_[2], eigenvalue/character-product
+    torsion-freeness in characteristic-zero domains where 2 is a non-unit, and
+    finite tensor-quotient monodromy triviality (Lemmas 2.1-2.2); and
+    (4) proves concrete sp_{2g}(K) and general 3-graded Lie 2-jet faithfulness,
+    contact telescoping, subgroup-transfer asymptotic domination, and Appendix
+    B transitive finite-group transfer divisibility (Lemma 5.2, Theorem 5.5,
+    Lemma 7.1(2), Appendices A-B). Deligne's archimedean absolute-Hodge theorem,
+    moving-sheet orbit extraction, canonical models of Shimura varieties, the
+    Bost-Chudnovsky-Andre-Wustholz arithmetic algebraization step, Main
+    Theorem 1.1, and Sections 4, 6, and 8 remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG, math.RT]
+  msc2020: [11J81, 14C30, 14K15, 15A63]
+sources:
+- title: The Grothendieck–André Generalized Period Conjecture Holds for Abelian Varieties in All Dimensions
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25154448
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25154448
+  relationship: formalizes
+  note: >-
+    Public v1.05 TeX (commit 7198eb7907d6c3c600ba0cc473701939e476c599,
+    Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v1.05.tex,
+    1,338 lines; also posted at https://hexagonmath.org/2612.01686): Lemmas
+    2.1-2.2 (lines 445-470), Theorem 3.1 and Proposition 3.2 (lines 480-530),
+    Theorem 3.3(1)-(2) (lines 535-564), Lemma 5.2 and Theorem 5.5 (lines
+    729-742, 790-806), Lemma 7.1(2) (lines 958-996), and Appendices A-B
+    (lines 1168-1186).
+- title: Hodge Cycles on Abelian Varieties
+  authors: [P. Deligne]
+  id: 10.1007/978-3-540-38955-2_3
+  type: paper
+  location: https://doi.org/10.1007/978-3-540-38955-2_3
+  relationship: background
+  note: Background on absolute Hodge cycles and Mumford-Tate groups of abelian varieties.
+- title: "Théorie de Hodge : II"
+  authors: [Pierre Deligne]
+  id: 10.1007/BF02684692
+  type: paper
+  location: https://doi.org/10.1007/BF02684692
+  relationship: background
+  note: Background on polarized rational Hodge structures and tensor-power polarizations.
+- title: Pour une théorie inconditionnelle des motifs
+  authors: [Yves André]
+  id: 10.1007/BF02698643
+  type: paper
+  location: https://doi.org/10.1007/BF02698643
+  relationship: background
+  note: Background on motivated cycles, motivic Galois groups, and the Grothendieck-Andre period conjecture.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Polarized Hodge tensor projectors, local-ring ideal generation, level-4 2-adic connectedness, and symplectic 2-jet faithfulness
+  abstract: >-
+    Lean proves four coupled unconditional pillars using zero custom
+    definitions and zero custom axioms: constructed polarized Q-Hodge tensor
+    projectors on Sym^j(End(V)^v) with proved Hermitian positivity, rational
+    descent, and universal Hodge norm bound; Galois descent, cocharacter degree
+    bounds, diagonalizable torus cut-out, and Noetherian local-ring Nakayama
+    generation; unconditional Minkowski-Serre 2-adic matrix torsion-freeness
+    over Z_[2], congruence connectedness, and finite tensor-quotient monodromy
+    triviality; and concrete sp_{2g}(K) plus general 3-graded Lie 2-jet
+    faithfulness, contact telescoping, subgroup-transfer domination, and
+    Appendix B finite-group transfer divisibility.
+status:
+  completeness: partial
+  scope: >-
+    AbelianPeriodCore.hodge_projectors_padic_connectedness_and_symplectic_jets
+    alone is compared. Zero custom definitions, zero custom interface
+    structures, and zero custom axioms are used. RegistryChallenge imports only
+    Mathlib and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the four unconditional
+    pillar modules AbelianPeriodCore.{HodgeTensorProjectors,
+    GaloisDescentAndNakayama, PadicLevel4, SymplecticJetsAndTransfer}, with
+    zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone AbelianPeriodCore formalization and its four unconditional
+      pillar modules. Separate Google Gemini sessions independently reviewed
+      the statement, scope, and package and verified the proofs. No human
+      review is claimed.
+fidelity:
+  divergences: >-
+    Pillar 1 constructs the polarized Q-Hodge structure on Sym^j(End(V)^v) from
+    first principles, proves complex Hermitian positivity and rational descent
+    over Q, and proves the exact universal squared Hodge Frobenius norm equal
+    to dim_Q I <= C(n^2 + j - 1, j), leaving Deligne's archimedean
+    absolute-Hodge theorem and moving-sheet orbit extraction (Theorem 3.4)
+    outside. Pillar 2 proves Galois descent, degree-<= r cocharacter maps,
+    diagonalizable torus cut-out, and both Noetherian local-ring Nakayama
+    theorems, leaving full reductive-group jet-ideal cut-out in arbitrary
+    characteristic-zero algebraic groups outside. Pillar 3 proves unconditional
+    Minkowski-Serre 2-adic matrix torsion-freeness over Z_[2], congruence
+    inversion and integral eigenvalue shift, character-product torsion-freeness,
+    and finite tensor-quotient monodromy triviality, leaving Zariski closure
+    and l-adic monodromy comparison on abelian varieties outside. Pillar 4
+    proves concrete sp_{2g}(K) and general 3-graded Lie 2-jet faithfulness,
+    contact telescoping, subgroup-transfer domination, and Appendix B finite
+    transfer divisibility, leaving the full Bost-Chudnovsky-Andre-Wustholz
+    arithmetic algebraization step, Shimura-variety canonical models, Main
+    Theorem 1.1, and Sections 4, 6, and 8 outside.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all four coupled pillars of
+    AbelianPeriodCore.hodge_projectors_padic_connectedness_and_symplectic_jets
+    across edge cases (n = 1, j = 1, odd/even j parity, zero subspace I = 0,
+    Minkowski-Serre 2-adic matrix torsion-freeness without splitting
+    hypotheses, CharZero K in sp_{2g} 2-jet faithfulness, and Appendix B
+    integer-valued weights) against public v1.05 TeX.
+alignment:
+  namespace: AbelianPeriodCore
+  statements:
+  - source: >-
+      (1) Constructed polarized Q-Hodge structure on W_j = Sym^j(End(V)^v) of
+      dimension C(n^2 + j - 1, j), proved Hermitian positivity H_j(u, u) > 0,
+      rational Q_j-nondegeneracy, unique rational descent e : W_j ->_Q W_j,
+      and real extension e_R commuting with C_j and H_j-self-adjoint with
+      squared Hodge Frobenius norm equal to dim_Q I <= C(n^2 + j - 1, j)
+      (Theorem 3.3(1)-(2)). (2) Galois descent of Aut(K/F)-stable subspaces,
+      degree-<= r multivariate matrix cocharacter map Phi_0, diagonalizable
+      torus polynomial cut-out of degree <= max 1 D, and both Noetherian
+      local-ring Nakayama ideal-generation and surjective local-homomorphism
+      theorems (Theorem 3.1, Proposition 3.2). (3) Unconditional Minkowski-Serre
+      2-adic matrix torsion-freeness (1 + 4 M)^d = 1 => M = 0 over Z_[2],
+      congruence inversion and integral eigenvalue shift (lambda - 1)/4,
+      eigenvalue and character-product torsion-freeness, and finite
+      tensor-quotient monodromy triviality (Lemmas 2.1-2.2). (4) Concrete
+      sp_{2g}(K) and general 3-graded Lie 2-jet faithfulness, contact
+      telescoping binomial difference bound, subgroup-transfer asymptotic
+      domination, and Appendix B transitive finite-group transfer divisibility
+      (Lemma 5.2, Theorem 5.5, Lemma 7.1(2), Appendices A-B).
+    lean: AbelianPeriodCore.hodge_projectors_padic_connectedness_and_symplectic_jets
+    module: RegistryChallenge
+    status: proved
