@@ -1,0 +1,196 @@
+version: v0.4
+project:
+  name: Weil-polarized orthogonal Hodge projectors, exact equivariant-vanishing centralizer, and semidirect similitude splitting
+  description: >-
+    Lean proves
+    HodgeProjector.polarized_projector_stabilizer_and_similitude_splitting,
+    formalizing the real-bilinear projector-stabilizer and semidirect-group core
+    of Section 3 (Theorems 3.3 and 3.4(2)-(3)) and the 1-cocycle coboundary step
+    of Theorem 6.5 in The Grothendieck-Andre Generalized Period Conjecture Holds
+    for Abelian Varieties in All Dimensions. With zero custom interface
+    structures and zero custom axioms, it proves three coupled results: (1) on
+    any finite-dimensional real vector space V with parity eps^2 = 1, bilinear
+    form Q of parity eps, and Weil operator C satisfying C^2 = eps * id,
+    Q(Cu, Cv) = Q(u, v), and assumed positivity Q(Cv, v) > 0 for v != 0, the
+    induced Hodge form H(u, v) = Q(Cu, v) is symmetric and positive definite
+    with C H-orthogonal and admits an H-orthonormal basis, and every
+    C-invariant subspace I <= V has non-degenerate Q-restriction, equal Q- and
+    H-orthogonal complements, direct-sum splitting V = I + rightOrtho Q I, a
+    unique projector e (unique from e^2 = e, range e = I, ker e = rightOrtho Q I
+    alone) commuting with C and H-self-adjoint with trace(e) = finrank I and
+    squared real Frobenius norm sum_{i,j} H(b_i, e(b_j))^2 = finrank I in every
+    H-orthonormal basis, and unconditional Gram-matrix invertibility
+    IsUnit (gramMatrix Q P).det with explicit Gram-inverse formula
+    gramProjectorFun Q P M_inv for every basis P of I; (2) for any group G_amb,
+    subgroup G <= G_amb, and family of real Weil-polarized representations with
+    left-translation equivariant evaluation maps ev_j whose C_j-invariant
+    vanishing subspaces I_j are assumed to cut out G set-theoretically inside
+    G_amb and with G scaling each Q_j by a nonzero scalar, the unique projectors
+    e_j satisfy the exact common-centralizer equivalence
+    (forall j, act_j g o e_j = e_j o act_j g) <-> g in G; and (3) for any group
+    G, field K, similitude character t : G ->* K^x, and central c_0 in Z(G) with
+    t(c_0) != 1, every subgroup H <= G x_t K^r surjecting onto G with K-linear
+    translation kernel U is characterized bidirectionally by
+    (g, eta) in H <-> eta - (t(g) - 1) r_tor in U for r_tor unique modulo U, and
+    every 1-cocycle phi : G -> K^q is a unique coboundary
+    phi(g) = (t(g) - 1) v_0. Because the projector parts work over R, complex/Hermitian
+    extension H_j(u, v) = Q_j(C u, conj v), rational descent of e_j over Q, the
+    dimension bound sqrt(C(n^2 + j - 1, j)), archimedean absolute-Hodge
+    assertions, the set-theoretic cut-out property itself (Proposition 3.2),
+    low-height entry bounds, integrality, and torsion equations in Theorem 3.4,
+    the quotient dimension step after the cocycle argument in Theorem 6.5,
+    Sections 1-2, 3.1, 4-7, Appendix B, and 37 separate supporting library
+    declarations remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG, math.RT]
+  msc2020: [11J81, 14C30, 15A63]
+sources:
+- title: The Grothendieck–André Generalized Period Conjecture Holds for Abelian Varieties in All Dimensions
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25154448
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25154448
+  relationship: formalizes
+  note: >-
+    Public v1.05 TeX
+    (Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v1.05.tex,
+    1,338 lines; also posted at https://hexagonmath.org/2612.01686), Section 3
+    Theorems 3.3 and 3.4(2)-(3) (lines 541-598) and the 1-cocycle coboundary
+    step of Theorem 6.5 (line 918). Covers the real Weil-polarized orthogonal
+    projector, Gram invertibility, squared real Frobenius norm, exact
+    common-centralizer equivalence under assumed set-theoretic cut-out, and
+    bidirectional semidirect similitude splitting with 1-cocycle coboundary
+    rigidity.
+- title: Hodge Cycles on Abelian Varieties
+  authors: [P. Deligne]
+  id: 10.1007/978-3-540-38955-2_3
+  type: paper
+  location: https://doi.org/10.1007/978-3-540-38955-2_3
+  relationship: background
+  note: >-
+    Background on absolute Hodge cycles and Mumford-Tate groups of abelian
+    varieties.
+- title: "Théorie de Hodge : II"
+  authors: [Pierre Deligne]
+  id: 10.1007/BF02684692
+  type: paper
+  location: https://doi.org/10.1007/BF02684692
+  relationship: background
+  note: Background on polarized Hodge structures and strictness of morphisms.
+- title: Pour une théorie inconditionnelle des motifs
+  authors: [Yves André]
+  id: 10.1007/BF02698643
+  type: paper
+  location: https://doi.org/10.1007/BF02698643
+  relationship: background
+  note: >-
+    Background on motivated cycles, motivic Galois groups, and the
+    Grothendieck-Andre generalized period conjecture.
+related_formalizations:
+- id: lean/AbelianGPC/Proofs/Level4AndBezout.lean
+  relationship: extends
+  note: >-
+    Extends the supporting declarations thm_3_3_gram_projector_spec,
+    thm_3_3_common_centralizer_eq_G, and thm_3_4_semidirect_commutator_rigidity
+    by proving Gram-matrix invertibility, H-orthonormal basis existence, trace
+    and squared real Frobenius norm equal to dim I, and C-commutation directly
+    from real Weil-polarization hypotheses (with assumed H-positivity), deriving
+    common-centralizer reconstruction from equivariant vanishing subspaces
+    (under assumed set-theoretic cut-out), and upgrading semidirect containment
+    to a bidirectional characterization with uniqueness modulo U and unique
+    1-cocycle coboundaries.
+status:
+  completeness: partial
+  scope: >-
+    HodgeProjector.polarized_projector_stabilizer_and_similitude_splitting alone
+    is compared. No custom axioms or interface structures are used.
+    RegistrySolution imports only Mathlib. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library have
+    no open proofs or custom axioms. The 37 declarations of AbelianGPC (18
+    unconditional algebraic/analytic cores, 8 concrete model-consistency
+    witnesses, and 11 conditional model deductions) are separate and outside the
+    comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      AbelianGPC library and authored, proved, and packaged the standalone
+      HodgeProjector theorem. Separate Google Gemini and OpenAI Codex sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem formalizes the real-bilinear Weil-polarized projector
+    construction (taking H-positivity Q(Cv, v) > 0 for v != 0 as a hypothesis
+    and proving Gram invertibility, uniqueness, C-commutation, H-self-adjointness,
+    trace = dim I, and squared real Frobenius norm = dim I), the equivalence
+    between centralizing the resulting projectors and membership in G (taking
+    set-theoretic cut-out by the equivariant vanishing subspaces as a
+    hypothesis), and bidirectional semidirect similitude splitting with unique
+    1-cocycle coboundaries over an arbitrary field K (applying to the paper's
+    quotient Ga^{r_0}/K after choosing coordinates). Because Parts 1-2 work over
+    R, complex/Hermitian extension H_j(u, v) = Q_j(C u, conj v), rational
+    descent of e_j over Q, the tensor-power polarization construction on
+    Sym^j(End(V)^v), the dimension bound sqrt(C(n^2 + j - 1, j)), Deligne's
+    archimedean absolute-Hodge invariance, proof of set-theoretic cut-out in
+    degree <= D_0(n) (Theorem 3.1 and Proposition 3.2), low-height entry bounds,
+    integrality, and torsion equations in Theorem 3.4(2)-(3), the quotient
+    dimension argument after the cocycle step at TeX line 918, Sections 1-2,
+    4-7, Appendix B, and the 37 supporting AbelianGPC declarations remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    HodgeProjector.polarized_projector_stabilizer_and_similitude_splitting
+    across edge cases (zero subspace and empty basis d = 0, odd/even parity
+    index ordering (M_inv)_{beta alpha} matching TeX line 593, invertibility of
+    t(c_0) - 1 giving bidirectional splitting and uniqueness modulo U, explicit
+    distinction between assumed cut-out/H-positivity hypotheses and proved
+    conclusions) against public v1.05 TeX lines 541-598 and 918.
+alignment:
+  namespace: HodgeProjector
+  statements:
+  - source: >-
+      (1) For any finite-dimensional real vector space V, parity eps with
+      eps^2 = 1, bilinear form Q of parity eps (Q v u = eps * Q u v), and Weil
+      operator C with C^2 = eps * id, Q(Cu, Cv) = Q(u, v), and assumed
+      positivity Q(Cv, v) > 0 for v != 0: H(u, v) = Q(Cu, v) is symmetric with C
+      H-orthogonal and admits an H-orthonormal basis Fin (finrank V) -> V; for
+      every C-invariant subspace I <= V, I and rightOrtho Q I are disjoint and
+      complementary with rightOrtho Q I = rightOrtho (Q.comp C) I; there is a
+      unique linear projector e (unique from e^2 = e, range e = I, ker e =
+      rightOrtho Q I alone), commuting with C and H-self-adjoint, with
+      trace(e) = finrank I and squared real Frobenius norm
+      sum_{i,j} (Q (C (b i)) (e (b j)))^2 = finrank I in every H-orthonormal
+      basis b; and every basis P : Fin d -> V of I has invertible Gram matrix
+      IsUnit (gramMatrix Q P).det with e w = gramProjectorFun Q P M_inv w
+      whenever M_inv * gramMatrix Q P = 1 (Theorems 3.3(1)-(2) and 3.4(2)).
+      (2) For any group G_amb, subgroup G <= G_amb, and family of real
+      Weil-polarized representations (W_j, eps_j, Q_j, C_j) with left-translation
+      equivariant evaluations ev_j : W_j ->_R (G_amb -> R) whose C_j-invariant
+      vanishing subspaces I_j = vanishingSubspace G (ev_j) are assumed to cut
+      out G set-theoretically inside G_amb and with every g in G scaling each
+      Q_j by a nonzero scalar: the unique Q_j-orthogonal projectors e_j onto I_j
+      satisfy (forall j, act_j g o e_j = e_j o act_j g) <-> g in G (Theorem
+      3.3(2)-(3)).
+      (3) For any group G, field K, similitude character t : G ->* K^x, and
+      central c_0 in Z(G) with t(c_0) != 1: every subgroup H <= G x_t K^r
+      surjecting onto G with K-linear translation kernel U is characterized
+      bidirectionally by (g, eta) in H <-> eta - (t(g) - 1) r_tor in U for
+      r_tor unique modulo U, and every 1-cocycle phi : G -> K^q is a unique
+      coboundary phi(g) = (t(g) - 1) v_0 (Theorem 3.4(3) and Theorem 6.5
+      cocycle step).
+    lean: HodgeProjector.polarized_projector_stabilizer_and_similitude_splitting
+    module: RegistryChallenge
+    status: proved
