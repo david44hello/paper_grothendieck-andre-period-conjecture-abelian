@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this manuscript, please cite it as below."
 type: article
 title: "The Grothendieck-Andre Generalized Period Conjecture Holds for Abelian Varieties in All Dimensions"
-version: "2"
-date-released: "2026-12-17"
+version: "3"
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.25154448"
 url: "https://github.com/david44hello/paper_grothendieck-andre-period-conjecture-abelian"
 authors:
