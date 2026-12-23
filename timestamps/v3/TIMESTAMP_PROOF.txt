@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 13:18:00 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: e20840912aeb2908fd98710eef4e1b16d38e001798e4b0f0553d1a7d328bd28c
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 13:17:58 UTC (signed by DigiCert, serial 0x8B88C79C4BEC328EF64993CEF8487BCA; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 13:18 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block hash 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 e20840912aeb2908fd98710eef4e1b16d38e001798e4b0f0553d1a7d328bd28c) at 2026-12-23 13:17:58 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf.tsr certifies Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf (SHA-256 8f540b4ae0e3033e43613a91c7976b25a9d6bb6490185760c803fdd928a63d34) at 2026-12-23 13:17:58 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 e20840912aeb2908fd98710eef4e1b16d38e001798e4b0f0553d1a7d328bd28c) — Pending Bitcoin confirmation — submitted 2026-12-23 13:18 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf.ots certifies Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf (SHA-256 8f540b4ae0e3033e43613a91c7976b25a9d6bb6490185760c803fdd928a63d34) — Pending Bitcoin confirmation — submitted 2026-12-23 13:18 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 e20840912aeb2908fd98710eef4e1b16d38e001798e4b0f0553d1a7d328bd28c) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
+- OpenTimestamps (.ots): Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf.ots certifies Grothendieck_Andre_Generalized_Period_Conjecture_Abelian_Varieties_v3.pdf (SHA-256 8f540b4ae0e3033e43613a91c7976b25a9d6bb6490185760c803fdd928a63d34) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
